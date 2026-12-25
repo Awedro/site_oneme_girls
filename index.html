@@ -94,53 +94,6 @@
   body.act2 #vhs-overlay { opacity: 0.35; }
   body.act3 #vhs-overlay { opacity: 0.75; }
 
-  #settings-btn {
-    position: fixed;
-    top: 14px;
-    right: 16px;
-    z-index: 120;
-    background: transparent;
-    border: none;
-    font-size: 22px;
-    cursor: pointer;
-    opacity: 0.35;
-    color: var(--text);
-    transition: opacity 0.2s, transform 0.2s;
-  }
-  #settings-btn:hover { opacity: 1; transform: rotate(30deg); }
-
-  /* CAPTURED SIGNALS ARCHIVE BUTTON */
-  #signals-btn {
-    position: fixed;
-    top: 14px;
-    left: 16px;
-    z-index: 120;
-    display: none;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 14px;
-    background: rgba(15, 8, 12, 0.88);
-    color: #ff8fa3;
-    border: 1px solid #ff2a4b;
-    border-radius: 6px;
-    font-family: 'Consolas', 'Courier New', monospace;
-    font-size: 0.85rem;
-    cursor: pointer;
-    box-shadow: 0 0 14px rgba(255, 42, 75, 0.28);
-    transition: background 0.2s, transform 0.15s;
-  }
-  #signals-btn:hover {
-    background: #2d0d14;
-    color: #fff;
-    transform: translateY(-1px);
-  }
-  body.final #signals-btn {
-    background: rgba(255, 248, 238, 0.95);
-    color: #d84315;
-    border-color: #ff9800;
-    box-shadow: 0 4px 12px rgba(255, 152, 0, 0.25);
-  }
-
   /* START SCREEN */
   #start-screen {
     position: fixed;
@@ -338,21 +291,21 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+    transition: background 0.15s, border-color 0.15s, color 0.15s, opacity 0.15s;
   }
   .sys-btn:hover { background: #331018; }
-  .sys-btn.accent {
-    background: #ff2a4b;
-    border-color: #ff5c77;
+  .sys-btn.subtle {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.22);
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.85rem;
+    padding: 8px 16px;
+  }
+  .sys-btn.subtle:hover {
+    border-color: #ff2a4b;
     color: #fff;
-    font-weight: 700;
+    background: rgba(255, 42, 75, 0.12);
   }
-  .sys-btn.accent:hover { background: #d91c3b; }
-  .sys-btn.amber {
-    border-color: #ffab00;
-    color: #ffd54f;
-  }
-  .sys-btn.amber:hover { background: rgba(255, 171, 0, 0.15); }
   #video-error {
     color: #ff8a80;
     font-size: 0.88rem;
@@ -360,163 +313,46 @@
     text-align: center;
   }
 
-  /* AUDIO SIGNAL OVERLAY */
+  /* AUDIO SIGNAL OVERLAY (MINIMAL EASTER EGG) */
   #audio-overlay {
     position: fixed;
     inset: 0;
     z-index: 88;
-    background: rgba(5, 4, 9, 0.96);
+    background: rgba(5, 4, 8, 0.94);
     display: none;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     padding: 20px;
-    color: #f3e8ee;
+    color: #eee;
     font-family: 'Consolas', 'Courier New', monospace;
-  }
-  .audio-card {
-    width: min(640px, 95vw);
-    background: #0e0a12;
-    border: 2px solid #ff2a4b;
-    box-shadow: 0 0 38px rgba(255, 42, 75, 0.32), inset 0 0 24px rgba(255, 42, 75, 0.08);
-    padding: 24px 26px;
     text-align: center;
   }
-  .audio-alert-badge {
-    display: inline-block;
-    background: rgba(255, 171, 0, 0.14);
-    border: 1px solid #ffab00;
-    color: #ffca28;
-    font-size: 0.84rem;
-    font-weight: 700;
-    letter-spacing: 1.2px;
-    padding: 5px 14px;
-    margin-bottom: 12px;
-    animation: pulseGlow 1.5s infinite;
-  }
-  @keyframes pulseGlow {
-    0%, 100% { box-shadow: 0 0 6px rgba(255, 171, 0, 0.25); opacity: 0.85; }
-    50% { box-shadow: 0 0 18px rgba(255, 171, 0, 0.65); opacity: 1; }
+  .audio-card {
+    width: min(480px, 92vw);
+    background: #0d0910;
+    border: 1px solid rgba(255, 42, 75, 0.55);
+    box-shadow: 0 0 28px rgba(255, 42, 75, 0.18);
+    padding: 28px 24px 24px;
   }
   #audio-title {
-    margin: 0 0 6px;
+    margin: 0 0 12px;
     color: #ff2a4b;
-    font-size: 1.28rem;
+    font-size: 1.05rem;
     letter-spacing: 1px;
+    font-weight: 700;
   }
-  #audio-file-meta {
-    font-size: 0.82rem;
-    color: #9e8a95;
-    margin-bottom: 14px;
-  }
-  .visualizer-wrap {
-    position: relative;
-    width: 100%;
-    height: 132px;
-    background: #060408;
-    border: 1px solid #4a1c28;
-    margin-bottom: 14px;
-    overflow: hidden;
-  }
-  #audio-visualizer {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-  .freq-scale {
-    position: absolute;
-    bottom: 4px;
-    left: 8px;
-    right: 8px;
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.7rem;
-    color: rgba(255, 171, 0, 0.65);
-    pointer-events: none;
-  }
-  #signal-audio {
-    width: 100%;
-    margin: 6px 0 14px;
-    filter: invert(0.92) hue-rotate(155deg) contrast(1.05);
-    outline: none;
-  }
-  .audio-hint-box {
-    background: rgba(255, 42, 75, 0.08);
-    border-left: 3px solid #ffab00;
-    padding: 12px 14px;
-    text-align: left;
-    font-size: 0.92rem;
-    line-height: 1.5;
-    color: #f6dce4;
-    margin-bottom: 16px;
-    user-select: text;
-  }
-  .audio-hint-box strong {
-    color: #ffca28;
-  }
-  #audio-status {
-    font-size: 0.82rem;
-    color: #ff8fa3;
-    min-height: 18px;
-    margin-bottom: 14px;
+  #audio-caption {
+    margin: 0 0 24px;
+    color: #cfc4ca;
+    font-size: 0.94rem;
+    line-height: 1.55;
   }
   .audio-actions {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-  }
-
-  /* SIGNALS ARCHIVE MODAL */
-  #signals-modal {
-    position: fixed;
-    inset: 0;
-    z-index: 145;
-    background: rgba(4, 3, 8, 0.85);
-    display: none;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    padding: 16px;
-    font-family: 'Consolas', 'Courier New', monospace;
-  }
-  .signals-card {
-    background: #100b14;
-    color: #f3e8ee;
-    border: 2px solid #ff2a4b;
-    width: min(500px, 95vw);
-    padding: 20px 22px;
-    box-shadow: 0 0 28px rgba(255, 42, 75, 0.3);
-  }
-  .signals-card h3 {
-    margin: 0 0 8px;
-    color: #ff2a4b;
-    font-size: 1.1rem;
-  }
-  .signals-card p {
-    margin: 0 0 14px;
-    font-size: 0.85rem;
-    color: #c9b5c0;
-    line-height: 1.45;
-  }
-  .signal-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 10px 12px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid #3a1a25;
-    margin-bottom: 10px;
-    flex-wrap: wrap;
-  }
-  .signal-row-name {
-    font-weight: 700;
-    color: #ffca28;
-    font-size: 0.9rem;
-  }
-  .signal-row-btns {
-    display: flex;
-    gap: 8px;
+    gap: 12px;
   }
 
   /* CODE OVERLAY */
@@ -567,38 +403,6 @@
   }
   #fatal-countdown { font-size: 5rem; font-weight: 700; margin-top: 16px; }
 
-  /* SETTINGS MODAL */
-  #settings-modal {
-    position: fixed;
-    inset: 0;
-    z-index: 150;
-    background: rgba(0, 0, 0, 0.72);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-  }
-  .modal-card {
-    background: #fff;
-    color: #222;
-    width: min(460px, 95vw);
-    max-height: 90vh;
-    overflow-y: auto;
-    border-radius: 14px;
-    padding: 22px;
-    font-family: 'Segoe UI', sans-serif;
-  }
-  .modal-card h3 { margin: 0 0 12px; }
-  .modal-card label { display: block; font-size: 0.85rem; margin: 10px 0 4px; font-weight: 600; }
-  .modal-card input {
-    width: 100%;
-    padding: 8px 10px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-size: 0.95rem;
-  }
-  .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
-
   .shake { animation: shake 0.3s linear; }
   @keyframes shake {
     0%, 100% { transform: translate(0, 0); }
@@ -637,9 +441,6 @@
 
 <div id="vhs-overlay"></div>
 <canvas id="confetti-canvas"></canvas>
-
-<button id="signals-btn" title="Открыть перехваченные аудиосигналы">🔊 Сигналы (<span id="signals-count">0</span>)</button>
-<button id="settings-btn" title="Настройки (для автора квеста)">⚙</button>
 
 <!-- START SCREEN -->
 <div id="start-screen">
@@ -680,42 +481,12 @@
 <!-- AUDIO SIGNAL OVERLAY -->
 <div id="audio-overlay">
   <div class="audio-card">
-    <div class="audio-alert-badge" id="audio-badge">⚠ ОБРАТИ ВНИМАНИЕ НА ЗВУК</div>
-    <h2 id="audio-title">ПЕРЕХВАТ АУДИОСИГНАЛА</h2>
-    <div id="audio-file-meta">ФАЙЛ: 1.wav • 44.1 kHz • ОБНАРУЖЕН ЧАСТОТНЫЙ ПАТТЕРН</div>
-
-    <div class="visualizer-wrap">
-      <canvas id="audio-visualizer" width="580" height="132"></canvas>
-      <div class="freq-scale">
-        <span>0.5 kHz</span>
-        <span>4 kHz</span>
-        <span>9 kHz</span>
-        <span>14 kHz</span>
-        <span>18 kHz</span>
-      </div>
-    </div>
-
-    <audio id="signal-audio" controls preload="auto"></audio>
-
-    <div class="audio-hint-box" id="audio-hint"></div>
-    <div id="audio-status"></div>
-
+    <div id="audio-title">[АУДИОПОМЕХА]</div>
+    <p id="audio-caption"></p>
+    <audio id="signal-audio" preload="auto"></audio>
     <div class="audio-actions">
-      <button class="sys-btn" id="audio-replay-btn">↺ Прослушать снова</button>
-      <a class="sys-btn amber" id="audio-download-btn" href="#" download>⬇ Скачать аудиофайл</a>
-      <button class="sys-btn accent" id="audio-continue-btn">Продолжить ▶</button>
-    </div>
-  </div>
-</div>
-
-<!-- SIGNALS ARCHIVE MODAL -->
-<div id="signals-modal">
-  <div class="signals-card">
-    <h3>🔊 Перехваченные аудиосигналы</h3>
-    <p>Здесь сохранены все найденные звуковые аномалии. Ты можешь переслушать их или скачать, чтобы посмотреть частоты в спектрограмме.</p>
-    <div id="signals-list"></div>
-    <div style="text-align:right; margin-top:12px;">
-      <button class="sys-btn" id="signals-close-btn">Закрыть</button>
+      <button class="sys-btn" id="audio-continue-btn">Продолжить ▶</button>
+      <a class="sys-btn subtle" id="audio-download-btn" href="#" download>⬇ Скачать</a>
     </div>
   </div>
 </div>
@@ -736,37 +507,6 @@
   <div id="fatal-countdown">3</div>
 </div>
 
-<!-- SETTINGS MODAL -->
-<div id="settings-modal">
-  <div class="modal-card">
-    <h3>Настройки квеста (скрыто от игрока)</h3>
-    <label>Имя друга</label>
-    <input id="cfg-name" value="Родион">
-    <label>Название канала</label>
-    <input id="cfg-channel" value="миффф">
-    <label>Возраст</label>
-    <input id="cfg-age" value="19">
-    <label>Код №1 (из video1.mp4)</label>
-    <input id="cfg-code1" value="THE FOREST">
-    <label>Код №2 (из video2.mp4)</label>
-    <input id="cfg-code2" value="21">
-    <label>Файл Видео №1</label>
-    <input id="cfg-v1" value="video1.mp4">
-    <label>Файл Видео №2</label>
-    <input id="cfg-v2" value="video2.mp4">
-    <label>Финальное видео от друзей</label>
-    <input id="cfg-vf" value="final.mp4">
-    <label>Аудио-сигнал №1 (спектрограмма)</label>
-    <input id="cfg-a1" value="1.wav">
-    <label>Аудио-сигнал №2 (спектрограмма)</label>
-    <input id="cfg-a2" value="2.wav">
-    <div class="modal-actions">
-      <button class="sys-btn" style="color:#333;background:#eee;border-color:#ccc;" id="cfg-cancel">Отмена</button>
-      <button class="primary-btn" style="padding:8px 20px;font-size:0.95rem;" id="cfg-save">Сохранить</button>
-    </div>
-  </div>
-</div>
-
 <script>
 const cfg = {
   name: 'Родион',
@@ -784,12 +524,6 @@ const cfg = {
 let audioCtx = null;
 let droneOsc = null;
 let droneGain = null;
-
-// Visualizer & captured signals state
-let signalSourceNode = null;
-let signalAnalyser = null;
-let visualizerRaf = null;
-const capturedSignals = [];
 
 function initAudio() {
   if (!audioCtx) {
@@ -854,146 +588,21 @@ function playVictoryChime() {
   });
 }
 
-function registerCapturedSignal(id, label, src, hintHtml) {
-  if (!capturedSignals.some(s => s.id === id)) {
-    capturedSignals.push({ id, label, src, hintHtml });
-    document.getElementById('signals-count').textContent = capturedSignals.length;
-    document.getElementById('signals-btn').style.display = 'inline-flex';
-  }
-}
-
-function ensureVisualizerAnalyser(audioEl) {
-  // On file:// protocol, MediaElementAudioSourceNode can be muted by browser CORS policies.
-  if (window.location.protocol === 'file:') return null;
-  initAudio();
-  if (!audioCtx) return null;
-  if (!signalSourceNode) {
-    try {
-      signalSourceNode = audioCtx.createMediaElementSource(audioEl);
-      signalAnalyser = audioCtx.createAnalyser();
-      signalAnalyser.fftSize = 256;
-      signalSourceNode.connect(signalAnalyser);
-      signalAnalyser.connect(audioCtx.destination);
-    } catch (e) {
-      signalAnalyser = null;
-    }
-  }
-  return signalAnalyser;
-}
-
-function startSignalVisualizer(audioEl) {
-  const canvas = document.getElementById('audio-visualizer');
-  const ctx = canvas.getContext('2d');
-  const analyser = ensureVisualizerAnalyser(audioEl);
-  const dataArray = analyser ? new Uint8Array(analyser.frequencyBinCount) : null;
-
-  cancelAnimationFrame(visualizerRaf);
-  let tick = 0;
-
-  function draw() {
-    visualizerRaf = requestAnimationFrame(draw);
-    tick += 0.08;
-    const w = canvas.width;
-    const h = canvas.height;
-
-    ctx.fillStyle = '#060408';
-    ctx.fillRect(0, 0, w, h);
-
-    // Subtle frequency grid
-    ctx.strokeStyle = 'rgba(255, 42, 75, 0.14)';
-    ctx.lineWidth = 1;
-    for (let y = 22; y < h; y += 26) {
-      ctx.beginPath();
-      ctx.moveTo(0, y);
-      ctx.lineTo(w, y);
-      ctx.stroke();
-    }
-    for (let x = 58; x < w; x += 58) {
-      ctx.beginPath();
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, h);
-      ctx.stroke();
-    }
-
-    const bars = 48;
-    const barW = (w - 16) / bars;
-    const isPlaying = !audioEl.paused && !audioEl.ended;
-
-    if (analyser && dataArray && isPlaying) {
-      analyser.getByteFrequencyData(dataArray);
-      for (let i = 0; i < bars; i++) {
-        const idx = Math.floor((i / bars) * (dataArray.length * 0.85));
-        const v = dataArray[idx] / 255;
-        const barH = Math.max(4, v * (h - 32));
-        const x = 8 + i * barW;
-        const grad = ctx.createLinearGradient(0, h - 18, 0, h - 18 - barH);
-        grad.addColorStop(0, '#ff2a4b');
-        grad.addColorStop(0.65, '#ff6e40');
-        grad.addColorStop(1, '#ffca28');
-        ctx.fillStyle = grad;
-        ctx.fillRect(x, h - 18 - barH, barW - 3, barH);
-      }
-    } else if (isPlaying) {
-      // Fallback reactive bars when running directly via file://
-      const t = audioEl.currentTime * 9;
-      for (let i = 0; i < bars; i++) {
-        const wave = Math.abs(Math.sin(t + i * 0.55) * Math.cos(t * 0.43 - i * 0.27));
-        const spike = ((Math.floor(t * 2) + i * 7) % 13 === 0) ? 0.35 : 0;
-        const v = Math.min(1, 0.12 + wave * 0.72 + spike);
-        const barH = Math.max(4, v * (h - 32));
-        const x = 8 + i * barW;
-        const grad = ctx.createLinearGradient(0, h - 18, 0, h - 18 - barH);
-        grad.addColorStop(0, '#ff2a4b');
-        grad.addColorStop(0.65, '#ff6e40');
-        grad.addColorStop(1, '#ffca28');
-        ctx.fillStyle = grad;
-        ctx.fillRect(x, h - 18 - barH, barW - 3, barH);
-      }
-    } else {
-      // Idle flatline with subtle scanner pulse
-      ctx.strokeStyle = 'rgba(255, 171, 0, 0.55)';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      for (let x = 0; x < w; x += 6) {
-        const y = h / 2 - 6 + Math.sin(x * 0.04 + tick) * 3;
-        if (x === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
-    }
-  }
-  draw();
-}
-
-function stopSignalVisualizer() {
-  if (visualizerRaf) {
-    cancelAnimationFrame(visualizerRaf);
-    visualizerRaf = null;
-  }
-}
-
-function playAudioSignal({ id, title, src, hintHtml, continueLabel = 'Продолжить ▶', onContinue }) {
+function playAudioSignal({ title, src, caption, onContinue }) {
   setDrone(false);
-  registerCapturedSignal(id, title, src, hintHtml);
 
   const ov = document.getElementById('audio-overlay');
   const audioEl = document.getElementById('signal-audio');
   const titleEl = document.getElementById('audio-title');
-  const metaEl = document.getElementById('audio-file-meta');
-  const hintEl = document.getElementById('audio-hint');
-  const statusEl = document.getElementById('audio-status');
+  const captionEl = document.getElementById('audio-caption');
   const dlBtn = document.getElementById('audio-download-btn');
-  const replayBtn = document.getElementById('audio-replay-btn');
   const contBtn = document.getElementById('audio-continue-btn');
 
   titleEl.textContent = title;
-  metaEl.textContent = `ФАЙЛ: ${src} • 44.1 kHz • ОБНАРУЖЕН СКРЫТЫЙ ЧАСТОТНЫЙ ПАТТЕРН`;
-  hintEl.innerHTML = hintHtml;
-  statusEl.textContent = 'Воспроизведение перехваченного сигнала...';
+  captionEl.textContent = caption;
   dlBtn.href = src;
   dlBtn.setAttribute('download', src);
   dlBtn.textContent = `⬇ Скачать ${src}`;
-  contBtn.textContent = continueLabel;
 
   audioEl.pause();
   audioEl.src = src;
@@ -1001,34 +610,14 @@ function playAudioSignal({ id, title, src, hintHtml, continueLabel = 'Продо
   audioEl.volume = 1.0;
 
   ov.style.display = 'flex';
-  startSignalVisualizer(audioEl);
-
-  audioEl.onplay = () => {
-    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-    statusEl.textContent = '▶ СИГНАЛ АКТИВЕН — ПРИСЛУШАЙСЯ И ПОСМОТРИ НА ЧАСТОТЫ';
-  };
-  audioEl.onended = () => {
-    statusEl.textContent = 'Сигнал завершён. Можешь переслушать, скачать файл для спектрограммы или идти дальше.';
-  };
-  audioEl.onerror = () => {
-    statusEl.textContent = `Файл "${src}" не найден. Положи его в папку рядом с index.html.`;
-  };
-
-  replayBtn.onclick = () => {
-    audioEl.currentTime = 0;
-    audioEl.play().catch(() => {});
-  };
+  audioEl.play().catch(() => {});
 
   contBtn.onclick = () => {
     audioEl.pause();
-    stopSignalVisualizer();
+    audioEl.currentTime = 0;
     ov.style.display = 'none';
     if (onContinue) onContinue();
   };
-
-  audioEl.play().catch(() => {
-    statusEl.textContent = 'Нажми «▶» на плеере или кнопку «Прослушать снова», чтобы запустить сигнал.';
-  });
 }
 
 function setMood(mood) {
@@ -1282,20 +871,19 @@ function getScript() {
       });
     },
 
-    // AUDIO INTERCEPTION #1 (SPECTROGRAM QR #1)
+    // AUDIO EASTER EGG #1
     () => {
       playGlitchSfx();
       document.getElementById('stage').classList.add('shake');
       setTimeout(() => document.getElementById('stage').classList.remove('shake'), 320);
-      typeText('SYSTEM', `[СБОЙ АУДИОКАНАЛА] ПЕРЕХВАЧЕН СКРЫТЫЙ СИГНАЛ: ${cfg.a1}`);
+      typeText('SYSTEM', `[СБОЙ АУДИО] ПОСТОРОННЯЯ ДОРОЖКА // ${cfg.a1}`);
     },
-    () => typeText('Мира', 'Подожди... ты слышишь этот странный шум? Это не просто помехи. Обрати внимание на звук — там точно спрятано послание.'),
+    () => typeText('Мира', '...погоди. Ты слышал этот странный шум? Наверное, просто помехи.'),
     () => {
       playAudioSignal({
-        id: 'signal1',
-        title: 'ПЕРЕХВАТ АУДИОСИГНАЛА #01',
+        title: `АУДИОПОМЕХА // ${cfg.a1}`,
         src: cfg.a1,
-        hintHtml: '<strong>⚠ ВНИМАНИЕ НА ЗВУК:</strong> это не случайный сбой. Внутри аудиодорожки спрятано скрытое изображение — на этот звук нужно <strong>посмотреть глазами</strong>. Скачай файл и проверь его частоты в спектрограмме.',
+        caption: '...прислушайся. Иногда шум — это не просто шум.',
         onContinue: () => nextStep()
       });
     },
@@ -1324,20 +912,19 @@ function getScript() {
       });
     },
 
-    // AUDIO INTERCEPTION #2 (SPECTROGRAM QR #2)
+    // AUDIO EASTER EGG #2
     () => {
       playGlitchSfx();
       document.getElementById('stage').classList.add('shake');
       setTimeout(() => document.getElementById('stage').classList.remove('shake'), 320);
-      typeText('SYSTEM', `[ПЕРЕХВАТ #02] ОБНАРУЖЕНА ВТОРАЯ ЧАСТОТНАЯ АНОМАЛИЯ: ${cfg.a2}`);
+      typeText('SYSTEM', `[СБОЙ АУДИО] ПОВТОРНАЯ АНОМАЛИЯ // ${cfg.a2}`);
     },
-    () => typeText('МИРА.EXE', 'Не спеши уходить. Прислушайся ещё раз — вторая часть сигнала спрятана прямо в этом звуке. Не пропусти её.'),
+    () => typeText('МИРА.EXE', 'Слышишь? Опять этот странный звук... Впрочем, можешь не обращать внимания. Если не хочешь.'),
     () => {
       playAudioSignal({
-        id: 'signal2',
-        title: 'ПЕРЕХВАТ АУДИОСИГНАЛА #02',
+        title: `АУДИОПОМЕХА // ${cfg.a2}`,
         src: cfg.a2,
-        hintHtml: '<strong>⚠ СНОВА ОБРАТИ ВНИМАНИЕ НА ЗВУК:</strong> помехи не случайны — внутри этой дорожки зашифрован ещё один визуальный след. Скачай файл и открой его в спектрограмме, прежде чем перейти к финалу.',
+        caption: '...опять эти помехи. Как будто внутри звука что-то осталось.',
         onContinue: () => nextStep()
       });
     },
@@ -1358,7 +945,7 @@ function getScript() {
         });
       });
     },
-    () => typeText('Мира', `Надеемся, после такого квеста следующий ролик на канале «${cfg.channel}» не заставит себя долго ждать. (А если хочешь ещё раз проверить перехваченные аудиосигналы — кнопка осталась в левом верхнем углу!)`)
+    () => typeText('Мира', `Надеемся, после такого квеста следующий ролик на канале «${cfg.channel}» не заставит себя долго ждать.`)
   ];
 }
 
@@ -1373,7 +960,7 @@ function nextStep() {
 }
 
 function isAnyOverlayOpen() {
-  const ids = ['choices-wrap', 'video-overlay', 'audio-overlay', 'code-overlay', 'fatal-overlay', 'settings-modal', 'signals-modal'];
+  const ids = ['choices-wrap', 'video-overlay', 'audio-overlay', 'code-overlay', 'fatal-overlay'];
   return ids.some(id => {
     const el = document.getElementById(id);
     return el && el.style.display === 'flex';
@@ -1398,85 +985,6 @@ document.getElementById('dialogue-box').onclick = () => {
   } else {
     nextStep();
   }
-};
-
-// Signals archive modal
-document.getElementById('signals-btn').onclick = () => {
-  const list = document.getElementById('signals-list');
-  list.innerHTML = '';
-  capturedSignals.forEach(sig => {
-    const row = document.createElement('div');
-    row.className = 'signal-row';
-
-    const name = document.createElement('div');
-    name.className = 'signal-row-name';
-    name.textContent = `${sig.label} (${sig.src})`;
-
-    const btns = document.createElement('div');
-    btns.className = 'signal-row-btns';
-
-    const openBtn = document.createElement('button');
-    openBtn.className = 'sys-btn';
-    openBtn.textContent = '▶ Открыть';
-    openBtn.onclick = () => {
-      document.getElementById('signals-modal').style.display = 'none';
-      playAudioSignal({
-        id: sig.id,
-        title: sig.label,
-        src: sig.src,
-        hintHtml: sig.hintHtml,
-        continueLabel: 'Закрыть ✕',
-        onContinue: () => {}
-      });
-    };
-
-    const dlBtn = document.createElement('a');
-    dlBtn.className = 'sys-btn amber';
-    dlBtn.href = sig.src;
-    dlBtn.setAttribute('download', sig.src);
-    dlBtn.textContent = '⬇ Скачать';
-
-    btns.appendChild(openBtn);
-    btns.appendChild(dlBtn);
-    row.appendChild(name);
-    row.appendChild(btns);
-    list.appendChild(row);
-  });
-  document.getElementById('signals-modal').style.display = 'flex';
-};
-
-document.getElementById('signals-close-btn').onclick = () => {
-  document.getElementById('signals-modal').style.display = 'none';
-};
-
-document.getElementById('settings-btn').onclick = () => {
-  document.getElementById('cfg-name').value = cfg.name;
-  document.getElementById('cfg-channel').value = cfg.channel;
-  document.getElementById('cfg-age').value = cfg.age;
-  document.getElementById('cfg-code1').value = cfg.code1;
-  document.getElementById('cfg-code2').value = cfg.code2;
-  document.getElementById('cfg-v1').value = cfg.v1;
-  document.getElementById('cfg-v2').value = cfg.v2;
-  document.getElementById('cfg-vf').value = cfg.vf;
-  document.getElementById('cfg-a1').value = cfg.a1;
-  document.getElementById('cfg-a2').value = cfg.a2;
-  document.getElementById('settings-modal').style.display = 'flex';
-};
-document.getElementById('cfg-cancel').onclick = () => {
-  document.getElementById('settings-modal').style.display = 'none';
-};
-document.getElementById('cfg-save').onclick = () => {
-  cfg.name = document.getElementById('cfg-name').value.trim() || cfg.name;
-  cfg.channel = document.getElementById('cfg-channel').value.trim() || cfg.channel;
-  cfg.age = document.getElementById('cfg-age').value.trim() || cfg.age;
-  cfg.code1 = document.getElementById('cfg-code1').value.trim() || cfg.code1;
-  cfg.code2 = document.getElementById('cfg-code2').value.trim() || cfg.code2;
-  cfg.v1 = document.getElementById('cfg-v1').value.trim() || cfg.v1;
-  cfg.v2 = document.getElementById('cfg-v2').value.trim() || cfg.v2;
-  cfg.vf = document.getElementById('cfg-vf').value.trim() || cfg.vf;
-  cfg.a1 = document.getElementById('cfg-a1').value.trim() || cfg.a1;
-  cfg.a2 = document.getElementById('cfg-a2').value.trim() || cfg.a2;
-  document.getElementById('settings-modal').style.display = 'none';
 };
 </script>
 </body>
